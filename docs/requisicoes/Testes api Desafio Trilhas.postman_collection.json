@@ -1,0 +1,622 @@
+{
+  "info": {
+    "_postman_id": "db719473-3111-481f-9646-f2d1c1adb894",
+    "name": "Testes api Desafio Trilhas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60703264",
+    "_collection_link": "https://go.postman.co/collection/60703264-db719473-3111-481f-9646-f2d1c1adb894?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "QL-006 — Cadastrar boletim válido",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"aluno_nome\": \"Maria Oliveira\",\n    \"disciplina\": \"História\",\n    \"nota1\": 8,\n    \"nota2\": 9,\n    \"faltas\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/boletins/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "boletins",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QL-007 — Cadastrar nota acima de 10",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"aluno_nome\": \"Carlos Santos\",\n    \"disciplina\": \"Matemática\",\n    \"nota1\": 15,\n    \"nota2\": 8,\n    \"faltas\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/boletins/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "boletins",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QL-008 — Cadastrar nota negativa",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"aluno_nome\": \"Carlos Santos\",\n    \"disciplina\": \"Matemática\",\n    \"nota1\": -2,\n    \"nota2\": 8,\n    \"faltas\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/boletins/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "boletins",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QL-001 — Listar boletins",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/boletins/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "boletins",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QL-002 — Consultar um boletim específico",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/boletins/3/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "boletins",
+            "3",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QL-003 — Consultar ID inexistente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/boletins/9999/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "boletins",
+            "9999",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QL-004 — Filtrar por disciplina",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/boletins/?disciplina=Geografia",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "boletins",
+            ""
+          ],
+          "query": [
+            {
+              "key": "disciplina",
+              "value": "Geografia"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QL-010 — Atualização completa (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"aluno_nome\": \"João Silva\",\n    \"disciplina\": \"Geografia\",\n    \"nota1\": 9,\n    \"nota2\": 8,\n    \"faltas\": 4\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/boletins/3/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "boletins",
+            "3",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QL-005 — Filtrar por situação",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/boletins/?situacao=cursando",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "boletins",
+            ""
+          ],
+          "query": [
+            {
+              "key": "situacao",
+              "value": "cursando"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QL-009 — Cadastrar faltas negativas",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"aluno_nome\": \"Carlos Santos\",\n    \"disciplina\": \"Matemática\",\n    \"nota1\": 8,\n    \"nota2\": 9,\n    \"faltas\": -5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/boletins/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "boletins",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QL-011 — Atualização parcial (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"nota1\": 7\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/boletins/3/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "boletins",
+            "3",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QL-012 — Fechar boletim com aprovação",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/boletins/3/fechar/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "boletins",
+            "3",
+            "fechar",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QL-013 — Tentar fechar novamente",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/boletins/3/fechar/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "boletins",
+            "3",
+            "fechar",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QL-014 — Fechar boletim com reprovação por nota",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"aluno_nome\": \"Pedro Costa\",\n    \"disciplina\": \"Matemática\",\n    \"nota1\": 4,\n    \"nota2\": 5,\n    \"faltas\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/boletins/6/fechar/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "boletins",
+            "6",
+            "fechar",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QL-015 — Fechar boletim com reprovação por faltas",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"aluno_nome\": \"Ana Souza\",\n    \"disciplina\": \"História\",\n    \"nota1\": 9,\n    \"nota2\": 9,\n    \"faltas\": 25\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/boletins/7/fechar/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "boletins",
+            "7",
+            "fechar",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QL-016 — Consultar resumo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/resumo/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "resumo",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QL-017 — Excluir boletim",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/boletins/9/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "boletins",
+            "9",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QL-018 — Confirmar exclusão",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/boletins/9/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "boletins",
+            "9",
+            ""
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
