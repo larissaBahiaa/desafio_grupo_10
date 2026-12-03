@@ -43,3 +43,159 @@ A secretaria escolar precisa lançar as notas e faltas dos alunos por disciplina
    `python manage.py runserver`
 
 A API estará disponível em `http://127.0.0.1:8000/api/boletins/` e o painel administrativo em `http://127.0.0.1:8000/admin/`.
+
+
+## Endpoints da API
+
+| Verbo | Rota | Descrição | Status de Sucesso / Erro |
+| :--- | :--- | :--- | :--- |
+| GET | `/api/boletins/` | Lista todos os boletins (suporta `?disciplina=` e `?situacao=`) | 200 OK |
+| POST | `/api/boletins/` | Cria um novo boletim (inicia como cursando) | 201 Created / 400 Bad Request |
+| GET | `/api/boletins/{id}/` | Detalha um boletim específico pelo ID | 200 OK / 404 Not Found |
+| PUT | `/api/boletins/{id}/` | Substitui todos os campos editáveis de um boletim | 200 OK / 400 / 404 |
+| PATCH | `/api/boletins/{id}/` | Atualiza parcialmente campos de um boletim | 200 OK / 400 / 404 |
+| DELETE | `/api/boletins/{id}/` | Remove um boletim | 204 No Content / 404 Not Found |
+| POST | `/api/boletins/{id}/fechar/` | Calcula a média, verifica faltas e fecha o boletim | 200 OK / 409 Conflict / 404 |
+| GET | `/api/boletins/resumo/` | Rota auxiliar que retorna o resumo/total de boletins | 200 OK / 405 Method Not Allowed |
+
+## Exemplos de Requisição e Resposta (JSON)
+
+### 1. Criar Boletim — `POST /api/boletins/`
+**Requisição:**
+```json
+{
+  "aluno_nome": "Joao Silva",
+  "disciplina": "Matematica",
+  "nota1": 8.0,
+  "nota2": 7.0,
+  "faltas": 4
+}
+Resposta (201 Created):
+
+JSON
+{
+  "id": 1,
+  "aluno_nome": "Joao Silva",
+  "disciplina": "Matematica",
+  "nota1": 8.0,
+  "nota2": 7.0,
+  "faltas": 4,
+  "situacao": "cursando",
+  "data_criacao": "2026-12-03T11:00:00-03:00"
+}
+Exemplo de erro de validação (400 Bad Request):
+
+JSON
+{
+  "nota1": [
+    "A nota deve estar entre 0 e 10."
+  ]
+}
+2. Listar Boletins (com filtros) — GET /api/boletins/
+Exemplo de URL com filtro: GET /api/boletins/?disciplina=Matematica&situacao=cursando
+
+Resposta (200 OK):
+
+JSON
+[
+  {
+    "id": 1,
+    "aluno_nome": "Joao Silva",
+    "disciplina": "Matematica",
+    "nota1": 8.0,
+    "nota2": 7.0,
+    "faltas": 4,
+    "situacao": "cursando",
+    "data_criacao": "2026-12-03T11:00:00-03:00"
+  }
+]
+3. Detalhar Boletim — GET /api/boletins/1/
+Resposta (200 OK):
+
+JSON
+{
+  "id": 1,
+  "aluno_nome": "Joao Silva",
+  "disciplina": "Matematica",
+  "nota1": 8.0,
+  "nota2": 7.0,
+  "faltas": 4,
+  "situacao": "cursando",
+  "data_criacao": "2026-12-03T11:00:00-03:00"
+}
+Resposta para ID inexistente (404 Not Found):
+
+JSON
+{
+  "detail": "Não encontrado."
+}
+4. Substituir Boletim — PUT /api/boletins/1/
+Requisição:
+
+JSON
+{
+  "aluno_nome": "Joao Silva",
+  "disciplina": "Matematica",
+  "nota1": 6.5,
+  "nota2": 7.5,
+  "faltas": 6
+}
+Resposta (200 OK):
+
+JSON
+{
+  "id": 1,
+  "aluno_nome": "Joao Silva",
+  "disciplina": "Matematica",
+  "nota1": 6.5,
+  "nota2": 7.5,
+  "faltas": 6,
+  "situacao": "cursando",
+  "data_criacao": "2026-12-03T11:00:00-03:00"
+}
+5. Atualizar Parcialmente — PATCH /api/boletins/1/
+Requisição:
+
+JSON
+{
+  "faltas": 5
+}
+Resposta (200 OK):
+
+JSON
+{
+  "id": 1,
+  "aluno_nome": "Joao Silva",
+  "disciplina": "Matematica",
+  "nota1": 6.5,
+  "nota2": 7.5,
+  "faltas": 5,
+  "situacao": "cursando",
+  "data_criacao": "2026-12-03T11:00:00-03:00"
+}
+6. Fechar Boletim (Regra de Negócio) — POST /api/boletins/1/fechar/
+Requisição: sem corpo JSON.
+
+Resposta (200 OK):
+
+JSON
+{
+  "id": 1,
+  "media": 7.0,
+  "situacao": "aprovado"
+}
+Resposta ao tentar fechar novamente (409 Conflict):
+
+JSON
+{
+  "erro": "Boletim já fechado."
+}
+7. Rota Auxiliar — GET /api/boletins/resumo/
+Resposta (200 OK):
+
+JSON
+{
+  "total_boletins": 1
+}
+8. Remover Boletim — DELETE /api/boletins/1/
+Resposta: 204 No Content (sem corpo na resposta).
