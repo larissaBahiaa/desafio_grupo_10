@@ -199,3 +199,8 @@ JSON
 }
 8. Remover Boletim — DELETE /api/boletins/1/
 Resposta: 204 No Content (sem corpo na resposta).
+
+## Testes e Coleção de Requisições
+
+- A coleção de requisições exportada (Postman / Insomnia / Thunder Client) está disponível neste repositório em: `docs/colecao_boletins.json`.
+- Os prints de validação e testes dos endpoints encontram-se na pasta `docs/prints/`.
