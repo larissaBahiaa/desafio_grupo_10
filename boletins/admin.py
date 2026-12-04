@@ -20,3 +20,4 @@ class BoletimAdmin(admin.ModelAdmin):
     search_fields = (
         'aluno_nome',
     )
+    
