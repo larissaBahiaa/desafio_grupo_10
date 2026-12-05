@@ -202,5 +202,5 @@ Resposta: 204 No Content (sem corpo na resposta).
 ```
 ## Testes e Coleção de Requisições
 
-- A coleção de requisições exportada (Postman / Insomnia / Thunder Client) está disponível neste repositório em: `docs/requisicoes/Testes%20api%20Desafio%20Trilhas.json`.
+- A coleção de requisições exportada (Postman / Insomnia / Thunder Client) está disponível neste repositório em: `docs/requisicoes/Testes api Desafio Trilhas.json`.
 - Os prints de validação e testes dos endpoints encontram-se na pasta `docs/evidencias/`.
