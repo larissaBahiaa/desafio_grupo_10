@@ -2,8 +2,7 @@ from rest_framework.test import APITestCase
 from rest_framework import status
 from django.urls import reverse
 
-from .models import Boletim
-
+from .models import Turma, Aluno, Disciplina
 
 class BoletimAPITests(APITestCase):
 
@@ -221,3 +220,87 @@ class BoletimAPITests(APITestCase):
             status.HTTP_204_NO_CONTENT
         )
 
+class CRUDEntrega2Tests(APITestCase):
+
+    def setUp(self):
+        self.turma = Turma.objects.create(
+            nome="Turma A",
+            serie="1º ano",
+            ano_letivo=2026,
+            turno="manha"
+        )
+
+        self.aluno = Aluno.objects.create(
+            nome="João Silva",
+            matricula="MAT001",
+            data_nascimento="2005-05-10",
+            ativo=True,
+            turma=self.turma
+        )
+
+        self.disciplina = Disciplina.objects.create(
+            nome="Matemática",
+            codigo="MAT01",
+            carga_horaria=80
+        )
+         # TESTE 13 - Listar turmas
+    def test_listar_turmas(self):
+        url = reverse("turma-list")
+        resposta = self.client.get(url)
+
+        self.assertEqual(resposta.status_code, status.HTTP_200_OK)
+        # TESTE 14 - Criar turma
+    def test_criar_turma(self):
+        url = reverse("turma-list")
+
+        dados = {
+            "nome": "Turma B",
+            "serie": "2º ano",
+            "ano_letivo": 2026,
+            "turno": "tarde"
+        }
+
+        resposta = self.client.post(url, dados, format="json")
+
+        self.assertEqual(resposta.status_code, status.HTTP_201_CREATED)
+         # TESTE 15 - Listar alunos
+    def test_listar_alunos(self):
+        url = reverse("aluno-list")
+        resposta = self.client.get(url)
+
+        self.assertEqual(resposta.status_code, status.HTTP_200_OK)
+         # TESTE 16 - Criar aluno
+    def test_criar_aluno(self):
+        url = reverse("aluno-list")
+
+        dados = {
+            "nome": "Maria Souza",
+            "matricula": "MAT002",
+            "data_nascimento": "2006-03-15",
+            "ativo": True,
+            "turma": self.turma.id
+        }
+
+        resposta = self.client.post(url, dados, format="json")
+
+        self.assertEqual(resposta.status_code, status.HTTP_201_CREATED)
+         # TESTE 17 - Listar disciplinas
+    def test_listar_disciplinas(self):
+        url = reverse("disciplina-list")
+        resposta = self.client.get(url)
+
+        self.assertEqual(resposta.status_code, status.HTTP_200_OK)
+         # TESTE 18 - Criar disciplina
+    def test_criar_disciplina(self):
+        url = reverse("disciplina-list")
+
+        dados = {
+            "nome": "História",
+            "codigo": "HIS01",
+            "carga_horaria": 60,
+            "ementa": "História geral"
+        }
+
+        resposta = self.client.post(url, dados, format="json")
+
+        self.assertEqual(resposta.status_code, status.HTTP_201_CREATED)
