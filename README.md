@@ -220,24 +220,21 @@ erDiagram
         int ano_letivo
         varchar turno
     }
-
     ALUNO {
         bigint id PK
         bigint turma_id FK
         varchar nome
-        varchar matricula UK
+        varchar matricula
         date data_nascimento
         bool ativo
     }
-
     DISCIPLINA {
         bigint id PK
         varchar nome
-        varchar codigo UK
+        varchar codigo
         int carga_horaria
         text ementa
     }
-
     BOLETIM {
         bigint id PK
         bigint aluno_id FK
@@ -248,19 +245,21 @@ erDiagram
         varchar situacao
         datetime data_criacao
     }
-
     TURMA ||--o{ ALUNO : "possui (PROTECT)"
     ALUNO ||--o{ BOLETIM : "tem (PROTECT)"
     DISCIPLINA ||--o{ BOLETIM : "compoe (PROTECT)"
+```
 
+### Evidências no DBeaver
 
+* ![Tabelas no DBeaver](docs/dbeaver_tabelas.png)
+* ![Diagrama ER no DBeaver](docs/dbeaver_diagrama.png)
 
 ### Entidades e Regras de Integridade
 
 | Entidade | Campos Principais | Relacionamento (`on_delete`) | Unicidade (`UNIQUE`) | Motivo da Regra |
 | :--- | :--- | :--- | :--- | :--- |
 | `Turma` | `id`, `nome`, `serie`, `ano_letivo`, `turno` | Recebe `alunos` (`Aluno.turma`) | `(nome, ano_letivo)` | Evita duas turmas iguais no mesmo ano |
-| `Aluno` | `id`, `turma`, `nome`, `matricula`, `data_nascimento`, `ativo` | `turma` -> `Turma` (`PROTECT`) | `matricula` | Garante matrícula única e protege turma com alunos |
-| `Disciplina` | `id`, `nome`, `codigo`, `carga_horaria`, `ementa` | Recebe `boletins` (`Boletim.disciplina`) | `codigo` | Evita código repetido para disciplinas |
-| `Boletim` | `id`, `aluno`, `disciplina`, `nota1`, `nota2`, `faltas`, `situacao`, `data_criacao` | `aluno` -> `Aluno` (`PROTECT`), `disciplina` -> `Disciplina` (`PROTECT`) | `(aluno, disciplina)` | Evita boletim duplicado e preserva histórico |
-
+| `Aluno` | `id`, `turma`, `nome`, `matricula`, `data_nascimento`, `ativo` | `turma` -> `Turma` (`PROTECT`) | `matricula` | Garantir matricula unica e proteger turma com alunos |
+| `Disciplina` | `id`, `nome`, `codigo`, `carga_horaria`, `ementa` | Recebe `boletins` (`Boletim.disciplina`) | `codigo` | Evita codigo repetido para disciplinas |
+| `Boletim` | `id`, `aluno`, `disciplina`, `nota1`, `nota2`, `faltas`, `situacao`, `data_criacao` | `aluno` -> `Aluno` (`PROTECT`), `disciplina` -> `Disciplina` (`PROTECT`) | `(aluno, disciplina)` | Evita boletim duplicado e preserva historico |
