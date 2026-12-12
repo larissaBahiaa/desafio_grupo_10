@@ -304,3 +304,102 @@ class CRUDEntrega2Tests(APITestCase):
         resposta = self.client.post(url, dados, format="json")
 
         self.assertEqual(resposta.status_code, status.HTTP_201_CREATED)
+
+
+class RelacionamentosEntregas2Tests(APITestCase):
+
+    def setUp(self):
+        self.turma = Turma.objects.create(
+            nome="Turma A",
+            serie="1º ano",
+            ano_letivo=2026,
+            turno="manha"
+        )
+
+        self.aluno = Aluno.objects.create(
+            nome="João Silva",
+            matricula="MAT001",
+            data_nascimento="2005-05-10",
+            ativo=True,
+            turma=self.turma
+        )
+
+        self.disciplina = Disciplina.objects.create(
+            nome="Matemática",
+            codigo="MAT01",
+            carga_horaria=80
+        )
+
+        self.boletim = Boletim.objects.create(
+            aluno=self.aluno,
+            disciplina=self.disciplina,
+            nota1=8.0,
+            nota2=7.0,
+            faltas=10
+        )
+
+    # TESTE 19 - Filtrar boletim por aluno
+    def test_filtrar_boletim_por_aluno(self):
+        url = reverse("boletim-list")
+
+        resposta = self.client.get(
+            url,
+            {"aluno": self.aluno.id}
+        )
+
+        self.assertEqual(resposta.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(resposta.data), 1)
+
+    # TESTE 20 - Filtrar boletim por disciplina
+    def test_filtrar_boletim_por_disciplina(self):
+        url = reverse("boletim-list")
+
+        resposta = self.client.get(
+            url,
+            {"disciplina": self.disciplina.id}
+        )
+
+        self.assertEqual(resposta.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(resposta.data), 1)
+
+    # TESTE 21 - Filtrar boletim por turma
+    def test_filtrar_boletim_por_turma(self):
+        url = reverse("boletim-list")
+
+        resposta = self.client.get(
+            url,
+            {"turma": self.turma.id}
+        )
+
+        self.assertEqual(resposta.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(resposta.data), 1)
+
+    # TESTE 22 - Consultar alunos de uma turma
+    def test_listar_alunos_da_turma(self):
+        url = reverse("turma-alunos", args=[self.turma.id])
+
+        resposta = self.client.get(url)
+
+        self.assertEqual(resposta.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(resposta.data), 1)
+
+    # TESTE 23 - Consultar boletins de um aluno
+    def test_listar_boletins_do_aluno(self):
+        url = reverse("aluno-boletins", args=[self.aluno.id])
+
+        resposta = self.client.get(url)
+
+        self.assertEqual(resposta.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(resposta.data), 1)
+
+    # TESTE 24 - Consultar resumo da API
+    def test_consultar_resumo(self):
+        url = reverse("boletim-resumo")
+
+        resposta = self.client.get(url)
+
+        self.assertEqual(resposta.status_code, status.HTTP_200_OK)
+        self.assertEqual(resposta.data["total_boletins"], 1)
+        self.assertEqual(resposta.data["total_alunos"], 1)
+        self.assertEqual(resposta.data["total_turmas"], 1)
+        self.assertEqual(resposta.data["total_disciplinas"], 1)
