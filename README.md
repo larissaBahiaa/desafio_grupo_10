@@ -204,3 +204,62 @@ Resposta: 204 No Content (sem corpo na resposta).
 
 - A coleção de requisições exportada (Postman / Insomnia / Thunder Client) está disponível neste repositório em: `docs/requisicoes/Testes api Desafio Trilhas.postman_collection.json`
 - Os prints de validação e testes dos endpoints encontram-se na pasta `docs/evidencias/`.
+
+
+
+## Modelagem do Banco de Dados — Grupo 10
+
+### Diagrama ER
+
+```mermaid
+erDiagram
+    TURMA {
+        bigint id PK
+        varchar nome
+        varchar serie
+        int ano_letivo
+        varchar turno
+    }
+    ALUNO {
+        bigint id PK
+        bigint turma_id FK
+        varchar nome
+        varchar matricula
+        date data_nascimento
+        bool ativo
+    }
+    DISCIPLINA {
+        bigint id PK
+        varchar nome
+        varchar codigo
+        int carga_horaria
+        text ementa
+    }
+    BOLETIM {
+        bigint id PK
+        bigint aluno_id FK
+        bigint disciplina_id FK
+        float nota1
+        float nota2
+        int faltas
+        varchar situacao
+        datetime data_criacao
+    }
+    TURMA ||--o{ ALUNO : "possui (PROTECT)"
+    ALUNO ||--o{ BOLETIM : "tem (PROTECT)"
+    DISCIPLINA ||--o{ BOLETIM : "compoe (PROTECT)"
+```
+
+### Evidências no DBeaver
+
+* ![Tabelas no DBeaver](docs/dbeaver_tabelas.png)
+* ![Diagrama ER no DBeaver](docs/dbeaver_diagrama.png)
+
+### Entidades e Regras de Integridade
+
+| Entidade | Campos Principais | Relacionamento (`on_delete`) | Unicidade (`UNIQUE`) | Motivo da Regra |
+| :--- | :--- | :--- | :--- | :--- |
+| `Turma` | `id`, `nome`, `serie`, `ano_letivo`, `turno` | Recebe `alunos` (`Aluno.turma`) | `(nome, ano_letivo)` | Evita duas turmas iguais no mesmo ano |
+| `Aluno` | `id`, `turma`, `nome`, `matricula`, `data_nascimento`, `ativo` | `turma` -> `Turma` (`PROTECT`) | `matricula` | Garantir matricula unica e proteger turma com alunos |
+| `Disciplina` | `id`, `nome`, `codigo`, `carga_horaria`, `ementa` | Recebe `boletins` (`Boletim.disciplina`) | `codigo` | Evita codigo repetido para disciplinas |
+| `Boletim` | `id`, `aluno`, `disciplina`, `nota1`, `nota2`, `faltas`, `situacao`, `data_criacao` | `aluno` -> `Aluno` (`PROTECT`), `disciplina` -> `Disciplina` (`PROTECT`) | `(aluno, disciplina)` | Evita boletim duplicado e preserva historico |
