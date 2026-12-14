@@ -14,36 +14,44 @@ A secretaria escolar precisa lançar as notas e faltas dos alunos por disciplina
 - Python 3
 - Django
 - Django REST Framework (DRF)
-- SQLite
+- MySQL 8.0
+- Docker e Docker Compose
 
 ## Como Instalar e Rodar
 1. Clone o repositório e entre na pasta do projeto:
    `git clone https://github.com/larissaBahiaa/desafio_grupo_10.git`
    `cd desafio_grupo_10`
 
-2. Crie e ative o ambiente virtual (venv):
-   * Windows: 
+2. Crie o arquivo `.env` a partir do `.env.example` e ajuste as senhas (nunca suba o `.env` nem coloque senhas reais no README):
+   - Windows (PowerShell / CMD):
+     `copy .env.example .env`
+   - Linux / macOS:
+     `cp .env.example .env`
+
+3. Suba o banco de dados MySQL com Docker Compose e aguarde ficar `healthy`:
+   `docker compose up -d`
+
+4. Crie e ative o ambiente virtual (`venv`):
+   - Windows:
      `python -m venv venv`
      `venv\Scripts\activate`
-   * Linux / macOS: 
+   - Linux / macOS:
      `python3 -m venv venv`
      `source venv/bin/activate`
 
-3. Instale as dependências:
+5. Instale as dependências:
    `pip install -r requirements.txt`
 
-4. Aplique as migrações do banco de dados:
-   `python manage.py makemigrations`
+6. Aplique as migrações no banco de dados:
    `python manage.py migrate`
 
-5. Crie um superusuário para acesso ao painel `/admin/`:
+7. Crie um superusuário para acesso ao painel `/admin/`:
    `python manage.py createsuperuser`
 
-6. Inicie o servidor local:
+8. Inicie o servidor local:
    `python manage.py runserver`
 
-A API estará disponível em `http://127.0.0.1:8000/api/boletins/` e o painel administrativo em `http://127.0.0.1:8000/admin/`.
-
+A API estará disponível em `http://127.0.0.1:8000/api/` e o painel administrativo em `http://127.0.0.1:8000/admin/`.
 
 ## Endpoints da API
 
