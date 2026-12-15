@@ -14,47 +14,57 @@ A secretaria escolar precisa lançar as notas e faltas dos alunos por disciplina
 - Python 3
 - Django
 - Django REST Framework (DRF)
-- SQLite
+- MySQL 8.0
+- Docker e Docker Compose
 
 ## Como Instalar e Rodar
 1. Clone o repositório e entre na pasta do projeto:
    `git clone https://github.com/larissaBahiaa/desafio_grupo_10.git`
    `cd desafio_grupo_10`
 
-2. Crie e ative o ambiente virtual (venv):
-   * Windows: 
+2. Crie o arquivo `.env` a partir do `.env.example` e ajuste as senhas (nunca suba o `.env` nem coloque senhas reais no README):
+   - Windows (PowerShell / CMD):
+     `copy .env.example .env`
+   - Linux / macOS:
+     `cp .env.example .env`
+
+3. Suba o banco de dados MySQL com Docker Compose e aguarde ficar `healthy`:
+   `docker compose up -d`
+
+4. Crie e ative o ambiente virtual (`venv`):
+   - Windows:
      `python -m venv venv`
      `venv\Scripts\activate`
-   * Linux / macOS: 
+   - Linux / macOS:
      `python3 -m venv venv`
      `source venv/bin/activate`
 
-3. Instale as dependências:
+5. Instale as dependências:
    `pip install -r requirements.txt`
 
-4. Aplique as migrações do banco de dados:
-   `python manage.py makemigrations`
+6. Aplique as migrações no banco de dados:
    `python manage.py migrate`
 
-5. Crie um superusuário para acesso ao painel `/admin/`:
+7. Crie um superusuário para acesso ao painel `/admin/`:
    `python manage.py createsuperuser`
 
-6. Inicie o servidor local:
+8. Inicie o servidor local:
    `python manage.py runserver`
 
-A API estará disponível em `http://127.0.0.1:8000/api/boletins/` e o painel administrativo em `http://127.0.0.1:8000/admin/`.
-
+A API estará disponível em `http://127.0.0.1:8000/api/` e o painel administrativo em `http://127.0.0.1:8000/admin/`.
 
 ## Endpoints da API
 
 | Verbo | Rota | Descrição | Status de Sucesso / Erro |
 | :--- | :--- | :--- | :--- |
-| GET | `/api/boletins/` | Lista todos os boletins (suporta `?disciplina=` e `?situacao=`) | 200 OK |
-| POST | `/api/boletins/` | Cria um novo boletim (inicia como cursando) | 201 Created / 400 Bad Request |
-| GET | `/api/boletins/{id}/` | Detalha um boletim específico pelo ID | 200 OK / 404 Not Found |
-| PUT | `/api/boletins/{id}/` | Substitui todos os campos editáveis de um boletim | 200 OK / 400 / 404 |
-| PATCH | `/api/boletins/{id}/` | Atualiza parcialmente campos de um boletim | 200 OK / 400 / 404 |
-| DELETE | `/api/boletins/{id}/` | Remove um boletim | 204 No Content / 404 Not Found |
+| GET / POST | `/api/turmas/` | Lista ou cadastra uma nova turma | 200 OK / 201 Created / 400 |
+| GET / PUT / PATCH / DELETE | `/api/turmas/{id}/` | Detalha, atualiza ou remove uma turma (bloqueia se houver alunos vinculados) | 200 / 204 / 404 / 409 Conflict |
+| GET / POST | `/api/alunos/` | Lista (suporta filtro `?turma=<id>`) ou cadastra um novo aluno | 200 OK / 201 Created / 400 |
+| GET / PUT / PATCH / DELETE | `/api/alunos/{id}/` | Detalha, atualiza ou remove um aluno (bloqueia se houver boletins vinculados) | 200 / 204 / 404 / 409 Conflict |
+| GET / POST | `/api/disciplinas/` | Lista ou cadastra uma nova disciplina | 200 OK / 201 Created / 400 |
+| GET / PUT / PATCH / DELETE | `/api/disciplinas/{id}/` | Detalha, atualiza ou remove uma disciplina (bloqueia se houver boletins vinculados) | 200 / 204 / 404 / 409 Conflict |
+| GET / POST | `/api/boletins/` | Lista (suporta `?aluno=<id>`, `?disciplina=<id>` e `?situacao=`) ou cria um boletim | 200 OK / 201 Created / 400 |
+| GET / PUT / PATCH / DELETE | `/api/boletins/{id}/` | Detalha, atualiza ou remove um boletim específico pelo ID | 200 / 204 / 400 / 404 |
 | POST | `/api/boletins/{id}/fechar/` | Calcula a média, verifica faltas e fecha o boletim | 200 OK / 409 Conflict / 404 |
 | GET | `/api/boletins/resumo/` | Rota auxiliar que retorna o resumo/total de boletins | 200 OK / 405 Method Not Allowed |
 
@@ -202,9 +212,9 @@ Resposta: 204 No Content (sem corpo na resposta).
 ```
 ## Testes e Coleção de Requisições
 
-- A coleção de requisições exportada (Postman / Insomnia / Thunder Client) está disponível neste repositório em: `docs/requisicoes/Testes api Desafio Trilhas.postman_collection.json`
-- Os prints de validação e testes dos endpoints encontram-se na pasta `docs/evidencias/`.
-
+- A coleção de requisições exportada (Postman / Insomnia / Thunder Client) está disponível neste repositório em:
+  `docs/requisicoes/Testes api Desafio Trilhas.postman_collection.json`
+- Os prints de validação e testes dos endpoints encontram-se na pasta `docs/evidencias/` (`QL-001` a `QL-018`).
 
 
 ## Modelagem do Banco de Dados — Grupo 10
